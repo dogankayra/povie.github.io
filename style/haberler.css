@@ -1,0 +1,639 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Body ve HTML elemanları için stil ayarları */
+body, html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("source/b.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.navbar {
+    width: 100%;
+    height: 60px; /* Yüksekliği artır */
+    background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+    overflow: hidden; /* Taşan içeriği gizle */
+    position: fixed; /* Sabit pozisyon ver */
+    top: 0; /* Üstten sıfırla */
+    left: 0; /* Soldan sıfırla */
+    z-index: 1000; /* Z-index ayarla */
+    display: flex; /* Flexbox kullan */
+    justify-content: space-between; /* Elemanları yatayda dağıt */
+    align-items: center; /* Elemanları dikeyde ortala */
+    padding: 0 20px; /* Sağ ve sol kenarlardan boşluk bırak */
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.navbar .logo img 
+{
+width: 50px; /* Logonun genişliğini ayarlayın */
+height: auto; /* Oranların korunmasını sağlar */
+margin-left: 10px; /* Metin ile logo arasındaki boşluk */
+}
+.navbar .menu {
+    display: flex;
+    gap: 10px; /* Elemanlar arasında boşluk bırak */
+    align-items: center; /* Elemanları dikeyde ortala */
+    margin-left: auto; /* Menüyü sağa yasla */
+}
+
+.navbar .menu a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px; /* İçerik etrafında boşluk bırak */
+    font-size: 17px; /* Yazı boyutunu ayarla */
+    display: inline-block; /* Satır içi blok eleman yap */
+}
+
+.navbar .menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Arka plan rengini yarı saydam beyaz yap */
+    color: white; /* Yazı rengini beyaz yap */
+}
+.navbar .search-bar {
+    flex-grow: 1;
+    text-align: center;
+  }
+  
+  .navbar .search-bar form {
+    display: inline-block;
+  }
+  
+  .navbar .search-bar input[type="text"] {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    width: 300px; /* Genişliği artır */
+  }
+  
+  .navbar .search-bar button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 3px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  
+.navbar .search-bar button:hover {
+    background: #0056b3;
+  }
+
+
+
+  .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; /* Kartlar arasında boşluk bırak */
+    gap: 20px; /* Kartlar arasında boşluk bırak */
+  }
+  
+  /* Kart elemanları için stil ayarları */
+  .card {
+    flex: 1 1 calc(33% - 20px); /* Kart genişliğini %50 yap ve boşlukları hesaba kat */
+    max-width: calc(33% - 20px); /* Maksimum genişliği %50 yap ve boşlukları hesaba kat */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 500px;
+    margin-bottom: 20px; /* Kartlar arasında dikey boşluk bırak */
+    border-radius: 15px; /* Kenarları yuvarlat */
+    padding: 1.5rem; /* İçerik etrafında boşluk bırak */
+    background: white; /* Arka plan rengini beyaz yap */
+    position: relative; /* Göreceli pozisyon ver */
+    display: -webkit-box; /* Webkit tarayıcılar için flexbox kullan */
+    display: flex; /* Flexbox kullan */
+    -webkit-box-align: end; /* Webkit tarayıcılar için dikeyde alt hizala */
+            align-items: flex-end; /* Dikeyde alt hizala */
+    -webkit-transition: 0.4s ease-out; /* Webkit tarayıcılar için geçiş efekti ekle */
+    transition: 0.4s ease-out; /* Geçiş efekti ekle */
+    box-shadow: 0px 7px 10px rgba(0, 0, 0, 0.5); /* Gölge ekle */
+    border: 2px solid #fff;
+  
+    
+  }
+  
+  /* Kart elemanları üzerine gelindiğinde uygulanacak stil ayarları */
+  .card:hover {
+    -webkit-transform: translateY(20px); /* Webkit tarayıcılar için yukarı kaydır */
+            transform: translateY(20px); /* Yukarı kaydır */
+  }
+  
+/* Kart hover sırasında geçiş uyumu */
+.card:hover .info {
+    opacity: 1; /* Görünür yap */
+    transform: translateY(0); /* Yukarı kaydırma */
+}
+
+.card:hover:before {
+    opacity: 0.9; /* Daha belirgin arka plan */
+}
+  
+  /* Kart elemanları için before pseudo-elementi stil ayarları */
+  .card:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%; /* Genişliği %100 yap */
+    height: 100%; /* Yüksekliği %100 yap */
+    border-radius: 15px; /* Kenarları yuvarlat */
+    background: rgba(0, 0, 0, 0.6); /* Arka plan rengini yarı saydam siyah yap */
+    z-index: 2; /* Z-index ayarla */
+    -webkit-transition: 0.5s; /* Webkit tarayıcılar için geçiş efekti ekle */
+    transition: 0.5s; /* Geçiş efekti ekle */
+    opacity: 0; /* Başlangıçta opaklığı sıfırla */
+  }
+  
+  /* Kart içindeki img elemanı için stil ayarları */
+  .card img {
+    width: 100%; /* Kart genişliği ile aynı yap */
+    height: 500px;
+    border-radius: 8px 8px 0 0;
+  
+    -o-object-fit: cover; /* Eski tarayıcılar için object-fit kullan */
+       object-fit: cover; /* Resmi kapsayıcıya sığdır */
+    position: absolute; /* Mutlak pozisyon ver */
+    top: 0;
+    left: 0;
+    border-radius: 15px; /* Kenarları yuvarlat */
+  }
+  
+ /* .info içerisindeki butonu en alta hizalamak */
+.card .info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+    align-items: center;
+    position: absolute; /* Kart içerisinde serbest konumlandırma için */
+    bottom: 20px; /* Kartın altından 20px boşluk bırak */
+     /* Ortalamak için */
+    transform: translateX(-50%); /* Sol tarafa kaydırarak ortala */
+    z-index: 3; /* Görünürlük için */
+    color: white;
+    opacity: 1; /* Görünürlük ayarla */
+    text-align: center;
+    -webkit-transform: translateY(0); /* Geçiş efektleri için */
+    transform: translateY(0);
+}
+  
+  /* Kart içindeki h1 elemanı için stil ayarları */
+  .card .info h1 {
+    justify-content: left;
+
+    margin: 0px; /* Kenar boşluğunu sıfırla */
+  }
+  
+  /* Kart içindeki p elemanı için stil ayarları */
+  .card .info p {
+    letter-spacing: 1px; /* Harfler arası boşluk ayarla */
+    font-size: 15px; /* Yazı boyutunu ayarla */
+    margin-top: 8px; /* Üstten boşluk bırak */
+  }
+  
+  /* Kart içindeki button elemanları için stil ayarları */
+  .card .info button {
+    position: static; /* Varsayılan pozisyon */
+    margin-top: 10px; /* Üstten biraz boşluk bırak */
+    padding: 0.6rem 1rem; /* Boyutlandırma */
+    border-radius: 8px; /* Daha yumuşak köşeler */
+    outline: none; /* Dış çizgiyi kaldır */
+    border: none; /* Kenarlık kaldır */
+    background: white; /* Arka plan rengini beyaz yap */
+    color: black; /* Yazı rengini siyah yap */
+    font-weight: bold; /* Yazıyı kalın yap */
+    cursor: pointer; /* Fare imlecini işaretçi yap */
+    -webkit-transition: 0.4s ease; /* Webkit tarayıcılar için geçiş efekti ekle */
+    transition: 0.4s ease; /* Geçiş efekti ekle */
+  }
+  
+  /* Kart içindeki button elemanları üzerine gelindiğinde uygulanacak stil ayarları */
+  .card .info button:hover {
+    background: dodgerblue; /* Arka plan rengini mavimsi yap */
+    color: white; /* Yazı rengini beyaz yap */
+  }
+  
+  /* Kart içindeki idea sınıfına sahip button elemanları için stil ayarları */
+  .card .info button.idea {
+    padding: 0.6rem; /* İçerik etrafında boşluk bırak */
+    outline: none; /* Dış çizgiyi kaldır */
+    border: none; /* Kenarlık kaldır */
+    border-radius: 3px; /* Kenarları yuvarlat */
+    background: white; /* Arka plan rengini beyaz yap */
+    color: black; /* Yazı rengini siyah yap */
+    font-weight: bold; /* Yazıyı kalın yap */
+    cursor: pointer; /* Fare imlecini işaretçi yap */
+    -webkit-transition: 0.4s ease; /* Webkit tarayıcılar için geçiş efekti ekle */
+    transition: 0.4s ease; /* Geçiş efekti ekle */
+  }
+  
+  /* Kart içindeki idea sınıfına sahip button elemanları üzerine gelindiğinde uygulanacak stil ayarları */
+  .card .info button.idea:hover {
+    background: red; /* Arka plan rengini kırmızı yap */
+    color: white; /* Yazı rengini beyaz yap */
+  }
+
+  .haber-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; /* Kartlar arasında boşluk bırak */
+    gap: 20px; /* Kartlar arasında boşluk bırak */
+}
+
+.haber-card {
+    flex: 1 1 calc(25% - 20px); /* Kart genişliğini %50 yap ve boşlukları hesaba kat */
+    max-width: calc(25% - 20px); /* Maksimum genişliği %50 yap ve boşlukları hesaba kat */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5); /* Arka plan rengini yarı saydam siyah yap */
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    color: white;
+    overflow: hidden; /* İçerik taşmasını gizle */
+    justify-content: space-between; /* Kartlar arasında boşluk bırak */
+    position: relative;
+    border: 1px solid #fff;
+}
+
+.haber-card:hover {
+    transform: scale(1.05);
+}
+
+.haber-card img {
+    width: 100%; /* Kart genişliği ile aynı yap */
+    height: 300px;
+    border-radius: 8px 8px 0 0;
+}
+
+.haber-card .content {
+    padding: 20px;
+    text-align: center;
+}
+
+.haber-card h2 {
+    font-size: 20px;
+    color: #fff;
+    margin: 10px 0;
+}
+
+.haber-card p {
+    color: rgb(183, 181, 181);
+    font-size: 20px;
+    margin: 10px 0;
+}
+h1 {
+    color: white;
+    text-align: center;
+}
+.haber-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.haber-card a:hover { 
+    background-color: #0056b3;
+}
+
+.haber-card .slayt-bilgileri {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1); /* Yarı saydam beyaz arka plan */
+    border-top: 1px solid #ddd;
+    width: 100%;
+    text-align: center;
+    color: white;
+    position: absolute;
+    margin: 5px; /* Kartlar arasında 2px boşluk bırak */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-radius: 0 0 8px 8px;
+}
+/* Slayt gösterisi kapsayıcısı */
+.slideshow-container {
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto 0 auto;
+    overflow: hidden;
+    background: rgba(20, 20, 30, 0.7);
+    backdrop-filter: blur(4px);
+    min-height: 420px;
+}
+
+.mySlides {
+    display: none;
+    animation: fadeIn 0.8s;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.slideshow-container img {
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.25);
+}
+
+.text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 24px;
+    background: rgba(20, 20, 30, 0.65);
+    backdrop-filter: blur(2px);
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-radius: 0 0 24px 24px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(30, 30, 40, 0.7);
+    color: #fff;
+    font-weight: bold;
+    font-size: 2rem;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.prev {
+    left: 18px;
+}
+.next {
+    right: 18px;
+}
+.prev:hover, .next:hover {
+    background: #007bff;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0,123,255,0.2);
+}
+
+/* Mobil uyum */
+@media (max-width: 700px) {
+  .slideshow-container {
+    max-width: 98vw;
+    min-height: 220px;
+  }
+  .slideshow-container img {
+    height: 220px;
+  }
+  .text {
+    font-size: 1rem;
+    padding: 10px 8px;
+  }
+  .prev, .next {
+    width: 36px;
+    height: 36px;
+    font-size: 1.3rem;
+  }
+}
+
+/* Slaytlar */
+.slides {
+    display: none; /* Varsayılan olarak slaytları gizler */
+}
+
+/* Slayt içindeki resimler */
+.slideshow-container .text {
+    font-size: 24px; /* Yazı boyutu */
+    font-weight: bold; /* Kalın yazı */
+    display: flex; /* Flexbox düzeni kullanılır */
+    justify-content: center; /* İçeriği yatayda ortalar */
+    align-items: center; /* İçeriği dikeyde ortalar */
+    padding: 10px; /* İçerik etrafında boşluk */
+    background-color: rgba(00, 000, 000, 0.4); /* Yarı saydam beyaz arka plan */
+    width: 100%; /* Kapsayıcı genişliği */
+    text-align: center; /* Metni ortalar */
+    color: white; /* Metin rengi siyah */
+    position: absolute; /* Konumlandırma için absolute kullanılır */
+    bottom: 0; /* Alt kenara yapışır */
+    left: 0; /* Sol kenara yapışır */
+    right: 0; /* Sağ kenara yapışır */
+    border-radius: 0 0 8px 8px; /* Alt köşeleri yuvarlatır */}
+
+/* Slayt bilgileri kapsayıcısı */
+.slayt-bilgileri {
+    display: flex; /* Flexbox düzeni kullanılır */
+    justify-content: center; /* İçeriği yatayda ortalar */
+    align-items: center; /* İçeriği dikeyde ortalar */
+    padding: 10px; /* İçerik etrafında boşluk */
+    background-color: rgba(00, 000, 000, 0.4); /* Yarı saydam beyaz arka plan */
+    width: 100%; /* Kapsayıcı genişliği */
+    text-align: center; /* Metni ortalar */
+    color: black; /* Metin rengi siyah */
+    position: absolute; /* Konumlandırma için absolute kullanılır */
+    bottom: 0; /* Alt kenara yapışır */
+    left: 0; /* Sol kenara yapışır */
+    right: 0; /* Sağ kenara yapışır */
+    border-radius: 0 0 8px 8px; /* Alt köşeleri yuvarlatır */
+}
+
+/* Bilgi kutusu */
+.bilgi-kutusu {
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5); /* Yarı saydam siyah arka plan */
+    padding: 10px; /* İçerik etrafında boşluk */
+    border-radius: 8px; /* Köşeleri yuvarlatır */
+    color: white; /* Metin rengi beyaz */
+}
+
+/* Önceki ve sonraki düğmeler */
+.prev, .next {
+    cursor: pointer; /* Fare imlecini el işaretine dönüştürür */
+    position: absolute; /* Konumlandırma için absolute kullanılır */
+    top: 50%; /* Düğmeleri dikeyde ortalar */
+    width: auto; /* Genişliği otomatik ayarlar */
+    padding: 16px; /* İçerik etrafında boşluk */
+    margin-top: -22px; /* Düğmeleri dikeyde ortalamak için negatif marj */
+    color: white; /* Metin rengi beyaz */
+    font-weight: bold; /* Kalın yazı tipi */
+    font-size: 22px; /* Yazı tipi boyutu */
+    transition: 0.6s ease; /* Geçiş animasyonu */
+    border-radius: 0 3px 3px 0; /* Köşeleri yuvarlatır */
+    user-select: none; /* Kullanıcının metni seçmesini engeller */
+        justify-content: space-between; /* Kartlar arasında boşluk bırak */
+
+}
+
+/* Sonraki düğme */
+.next {
+    right: 0; /* Sağ kenara yapışır */
+    border-radius: 3px 0 0 3px; /* Köşeleri yuvarlatır */
+}
+
+/* Önceki ve sonraki düğmelerin üzerine gelindiğinde */
+.prev:hover, .next:hover {
+    background-color: rgba(0, 0, 0, 0.8); /* Yarı saydam siyah arka plan */
+}
+
+/* Daha büyük slayt kutusu ve resim */
+.slideshow-container {
+    max-width: 1200px;
+    min-height: 540px;
+}
+.slideshow-container img {
+    height: 540px;
+}
+@media (max-width: 700px) {
+  .slideshow-container {
+    max-width: 98vw;
+    min-height: 220px;
+  }
+  .slideshow-container img {
+    height: 220px;
+  }
+}
+
+/* --- MODERN HABER KART TASARIMI --- */
+.wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+}
+.card {
+    flex: 1 1 340px;
+    max-width: 420px;
+    min-width: 320px;
+    height: 420px;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    transition: transform 0.3s cubic-bezier(.4,2,.6,1), box-shadow 0.3s;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid #fff;
+}
+.card:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 16px 48px 0 rgba(31, 38, 135, 0.28);
+}
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+    border-radius: 24px;
+    transition: filter 0.3s;
+}
+.card:hover img {
+    filter: brightness(0.85) blur(1px);
+}
+.card .info {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 24px 32px 24px; /* Alt boşluk artırıldı */
+    background: linear-gradient(to top, rgba(20,20,30,0.92) 20%, rgba(20,20,30,0.0) 50%);
+    border-radius: 24px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* İçeriği alta hizala */
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.18);
+    text-align: center;
+}
+.card .info h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.card .info p.tarih {
+    font-size: 1rem;
+    color: #e0e0e0;
+    margin: 0 0 16px 0;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+.card .info button {
+    margin-top: 8px;
+}
+.card .info button:hover {
+    background: #007bff;
+    color: #fff;
+}
+@media (max-width: 900px) {
+  .wrapper {
+    gap: 16px;
+  }
+  .card {
+    min-width: 90vw;
+    max-width: 98vw;
+    height: 320px;
+  }
+  .card .info {
+    padding: 18px 10px 14px 10px;
+    min-height: 100px;
+  }
+  .card .info h1 {
+    font-size: 0.95rem;
+  }
+}

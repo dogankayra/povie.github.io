@@ -1,0 +1,166 @@
+/* Genel stil ayarları */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("source/b.jpg");
+}
+
+.sidebar {
+    width: 200px; /* Genişliği ayarla */
+    background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+    position: fixed; /* Sabit pozisyon ver */
+    top: 60px; /* Navbar yüksekliğine göre üstten boşluk bırak */
+    left: 0; /* Soldan sıfırla */
+    height: 100%; /* Yüksekliği %100 yap */
+    padding: 20px; /* İçerik etrafında boşluk bırak */
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); /* Gölge ekle */
+    overflow-y: auto; /* Dikey kaydırma çubuğu ekle */
+  }
+  
+  .sidebar h2 {
+    color: white; /* Yazı rengini beyaz yap */
+    text-align: center; /* Yazıyı ortala */
+    margin-bottom: 20px; /* Alt boşluk bırak */
+  }
+  
+  .sidebar ul {
+    list-style-type: none; /* Liste işaretlerini kaldır */
+    padding: 0; /* İçerik etrafındaki boşlukları kaldır */
+  }
+  
+  .sidebar ul li {
+    margin-bottom: 10px; /* Alt boşluk bırak */
+  }
+  
+  .sidebar ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+  }
+  
+  .sidebar ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+h1 {
+    text-align: center;
+    padding: 10px;
+}
+
+/* Navbar stil ayarları */
+.navbar {
+    width: 100%;
+    height: 60px; /* Yüksekliği artır */
+    background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+    overflow: hidden; /* Taşan içeriği gizle */
+    position: fixed; /* Sabit pozisyon ver */
+    top: 0; /* Üstten sıfırla */
+    left: 0; /* Soldan sıfırla */
+    z-index: 1000; /* Z-index ayarla */
+    display: flex; /* Flexbox kullan */
+    justify-content: space-between; /* Elemanları yatayda dağıt */
+    align-items: center; /* Elemanları dikeyde ortala */
+    padding: 0 20px; /* Sağ ve sol kenarlardan boşluk bırak */
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.navbar .logo img 
+{
+width: 50px; /* Logonun genişliğini ayarlayın */
+height: auto; /* Oranların korunmasını sağlar */
+margin-left: 10px; /* Metin ile logo arasındaki boşluk */
+}
+
+.navbar .menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.navbar .menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Arka plan rengini yarı saydam beyaz yap */
+    color: white; /* Yazı rengini beyaz yap */}
+
+/* Kart elemanları için stil ayarları */
+.wrapper {
+    margin-left: 220px; /* Sidebar genişliğinden biraz daha fazla */
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+.movie-card {
+    width: 200px;
+    height: 300px;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-card img {
+    width: 379px;
+    height: 500px;
+    object-fit: cover;
+}
+
+.movie-card .info {
+    color: #fff;
+    height: 60px;
+    font-size: 12px;
+    padding: 10px;
+}
+
+.wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+.movie-card {
+    flex: 1 1 calc(25% - 40px); /* 4 kartın bir satıra sığması için genişlik ayarı */
+    max-width: calc(25% - 40px); /* Maksimum genişlik ayarı */
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: rgba(0, 0, 0, 0.4); /* Arka plan rengini yarı saydam siyah yap */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}

@@ -1,0 +1,374 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Body ve HTML elemanları için stil ayarları */
+body, html {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: url("source/b.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.card .info {
+  flex-grow: 1;
+}
+.navbar {
+  width: 100%;
+  height: 60px; /* Yüksekliği artır */
+  background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+  overflow: hidden; /* Taşan içeriği gizle */
+  position: fixed; /* Sabit pozisyon ver */
+  top: 0; /* Üstten sıfırla */
+  left: 0; /* Soldan sıfırla */
+  z-index: 1000; /* Z-index ayarla */
+  display: flex; /* Flexbox kullan */
+  justify-content: space-between; /* Elemanları yatayda dağıt */
+  align-items: center; /* Elemanları dikeyde ortala */
+  padding: 0 20px; /* Sağ ve sol kenarlardan boşluk bırak */
+}
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+.navbar .logo img 
+{
+width: 50px; /* Logonun genişliğini ayarlayın */
+height: auto; /* Oranların korunmasını sağlar */
+margin-left: 10px; /* Metin ile logo arasındaki boşluk */
+}
+
+.navbar .search-bar {
+  flex-grow: 1;
+  text-align: center;
+}
+
+.navbar .search-bar form {
+  display: inline-block;
+}
+
+.navbar .search-bar input[type="text"] {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  width: 300px; /* Genişliği artır */
+}
+
+.navbar .search-bar button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 3px;
+  background: #007bff;
+  color: white;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.navbar .search-bar button:hover {
+  background: #0056b3;
+}
+
+.navbar .menu {
+  display: flex;
+  gap: 10px; /* Elemanlar arasında boşluk bırak */
+  align-items: center; /* Elemanları dikeyde ortala */
+  margin-left: auto; /* Menüyü sağa yasla */
+}
+
+.navbar .menu a {
+  color: white;
+  text-decoration: none;
+  padding: 14px 20px; /* İçerik etrafında boşluk bırak */
+  font-size: 17px; /* Yazı boyutunu ayarla */
+  display: inline-block; /* Satır içi blok eleman yap */
+}
+
+.navbar .menu a:hover {
+  
+  background-color: rgba(255, 255, 255, 0.2); /* Arka plan rengini yarı saydam beyaz yap */
+  color: white; /* Yazı rengini beyaz yap */
+}
+
+.navbar .menu span {
+  margin-left: 20px;
+  color: white;
+  display: flex;
+  align-items: center; /* Elemanları dikeyde ortala */
+}
+
+.main-content {
+  margin-top: 80px; /* Navbar yüksekliğine göre üstten boşluk bırak */
+  padding: 20px;
+}
+.main-content h2 {
+  text-align: center; /* Ortala */
+  color: white; /* Beyaz renk yap */
+}
+
+.search-bar input[type="text"] {
+  padding: 0.5rem; /* İçerik etrafında boşluk bırak */
+  border: 1px solid #ccc; /* Kenarlık ekle */
+  border-radius: 3px; /* Kenarları yuvarlat */
+  width: 200px; /* Genişlik ayarla */
+}
+
+.search-bar button {
+  padding: 0.5rem 1rem; /* Butonun boyunu uzat ve genişliğini kısalt */
+  border: none; /* Kenarlık kaldır */
+  border-radius: 3px; /* Kenarları yuvarlat */
+  background: #007bff; /* Arka plan rengini mavi yap */
+  color: white; /* Yazı rengini beyaz yap */
+  cursor: pointer; /* Fare imlecini işaretçi yap */
+  margin-left: 10px; /* Sol tarafa boşluk ekle */
+}
+
+.search-bar button:hover {
+  background: #0056b3; /* Hover durumunda arka plan rengini koyulaştır */
+}
+
+.sidebar {
+  width: 200px; /* Genişliği ayarla */
+  background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+  position: fixed; /* Sabit pozisyon ver */
+  top: 60px; /* Navbar yüksekliğine göre üstten boşluk bırak */
+  left: 0; /* Soldan sıfırla */
+  height: 100%; /* Yüksekliği %100 yap */
+  padding: 20px; /* İçerik etrafında boşluk bırak */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); /* Gölge ekle */
+  overflow-y: auto; /* Dikey kaydırma çubuğu ekle */
+}
+
+.sidebar h2 {
+  color: white; /* Yazı rengini beyaz yap */
+  text-align: center; /* Yazıyı ortala */
+  margin-bottom: 20px; /* Alt boşluk bırak */
+}
+
+.sidebar ul {
+  list-style-type: none; /* Liste işaretlerini kaldır */
+  padding: 0; /* İçerik etrafındaki boşlukları kaldır */
+}
+
+.sidebar ul li {
+  margin-bottom: 10px; /* Alt boşluk bırak */
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  width: 90%;
+  justify-content: space-around;
+  margin-left: 220px;
+}
+
+/* Kart elemanları için stil ayarları */
+.card {
+  flex: 1 1 calc(30% - 40px);
+  max-width: calc(25% - 40px); /* Maksimum genişlik ayarı */
+  height: 600px;
+  margin-bottom: 20px; /* Kartlar arasında dikey boşluk bırak */
+  border-radius: 15px; /* Kenarları yuvarlat */
+  padding: 1.5rem; /* İçerik etrafında boşluk bırak */
+  background: white; /* Arka plan rengini beyaz yap */
+  position: relative; /* Göreceli pozisyon ver */
+  display: -webkit-box; /* Webkit tarayıcılar için flexbox kullan */
+  display: flex; /* Flexbox kullan */
+  -webkit-box-align: end; /* Webkit tarayıcılar için dikeyde alt hizala */
+          align-items: flex-end; /* Dikeyde alt hizala */
+  -webkit-transition: 0.4s ease-out; /* Webkit tarayıcılar için geçiş efekti ekle */
+  transition: 0.4s ease-out; /* Geçiş efekti ekle */
+  box-shadow: 0px 7px 10px rgba(0, 0, 0, 0.5); /* Gölge ekle */
+
+  
+}
+
+/* Kart elemanları üzerine gelindiğinde uygulanacak stil ayarları */
+.card:hover {
+  -webkit-transform: translateY(20px); /* Webkit tarayıcılar için yukarı kaydır */
+          transform: translateY(20px); /* Yukarı kaydır */
+}
+
+/* Kart elemanları üzerine gelindiğinde before pseudo-elementi için stil ayarları */
+.card:hover:before {
+  opacity: 1; /* Opaklığı artır */
+}
+
+/* Kart elemanları üzerine gelindiğinde info sınıfı için stil ayarları */
+.card:hover .info {
+  opacity: 1; /* Opaklığı artır */
+  -webkit-transform: translateY(0px); /* Webkit tarayıcılar için yukarı kaydır */
+          transform: translateY(0px); /* Yukarı kaydır */
+}
+
+/* Kart elemanları için before pseudo-elementi stil ayarları */
+.card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%; /* Genişliği %100 yap */
+  height: 100%; /* Yüksekliği %100 yap */
+  border-radius: 15px; /* Kenarları yuvarlat */
+  background: rgba(0, 0, 0, 0.6); /* Arka plan rengini yarı saydam siyah yap */
+  z-index: 2; /* Z-index ayarla */
+  -webkit-transition: 0.5s; /* Webkit tarayıcılar için geçiş efekti ekle */
+  transition: 0.5s; /* Geçiş efekti ekle */
+  opacity: 0; /* Başlangıçta opaklığı sıfırla */
+}
+
+/* Kart içindeki img elemanı için stil ayarları */
+.card img {
+  width: 100%; /* Genişliği %100 yap */
+  height:  100%; /* Yüksekliği %100 yap */
+  max-height: 600px; /* Maksimum yüksekliği belirle */
+
+  -o-object-fit: cover; /* Eski tarayıcılar için object-fit kullan */
+     object-fit: cover; /* Resmi kapsayıcıya sığdır */
+  position: absolute; /* Mutlak pozisyon ver */
+  top: 0;
+  left: 0;
+  border-radius: 15px; /* Kenarları yuvarlat */
+}
+
+/* Kart içindeki info sınıfı için stil ayarları */
+.card .info {
+  position: relative; /* Göreceli pozisyon ver */
+  z-index: 3; /* Z-index ayarla */
+  color: white; /* Yazı rengini beyaz yap */
+  opacity: 0; /* Başlangıçta opaklığı sıfırla */
+  -webkit-transform: translateY(30px); /* Webkit tarayıcılar için aşağı kaydır */
+          transform: translateY(30px); /* Aşağı kaydır */
+  -webkit-transition: 0.5s; /* Webkit tarayıcılar için geçiş efekti ekle */
+  transition: 0.5s; /* Geçiş efekti ekle */
+}
+
+/* Kart içindeki h1 elemanı için stil ayarları */
+.card .info h1 {
+  margin: 0px; /* Kenar boşluğunu sıfırla */
+}
+
+/* Kart içindeki p elemanı için stil ayarları */
+.card .info p {
+  letter-spacing: 1px; /* Harfler arası boşluk ayarla */
+  font-size: 15px; /* Yazı boyutunu ayarla */
+  margin-top: 8px; /* Üstten boşluk bırak */
+}
+
+/* Kart içindeki button elemanları için stil ayarları */
+.card .info button {
+  padding: 0.6rem; /* İçerik etrafında boşluk bırak */
+  outline: none; /* Dış çizgiyi kaldır */
+  border: none; /* Kenarlık kaldır */
+  border-radius: 3px; /* Kenarları yuvarlat */
+  background: white; /* Arka plan rengini beyaz yap */
+  color: black; /* Yazı rengini siyah yap */
+  font-weight: bold; /* Yazıyı kalın yap */
+  cursor: pointer; /* Fare imlecini işaretçi yap */
+  -webkit-transition: 0.4s ease; /* Webkit tarayıcılar için geçiş efekti ekle */
+  transition: 0.4s ease; /* Geçiş efekti ekle */
+}
+
+/* Kart içindeki button elemanları üzerine gelindiğinde uygulanacak stil ayarları */
+.card .info button:hover {
+  background: dodgerblue; /* Arka plan rengini mavimsi yap */
+  color: white; /* Yazı rengini beyaz yap */
+}
+
+/* Kart içindeki idea sınıfına sahip button elemanları için stil ayarları */
+.card .info button.idea {
+  padding: 0.6rem; /* İçerik etrafında boşluk bırak */
+  outline: none; /* Dış çizgiyi kaldır */
+  border: none; /* Kenarlık kaldır */
+  border-radius: 3px; /* Kenarları yuvarlat */
+  background: white; /* Arka plan rengini beyaz yap */
+  color: black; /* Yazı rengini siyah yap */
+  font-weight: bold; /* Yazıyı kalın yap */
+  cursor: pointer; /* Fare imlecini işaretçi yap */
+  -webkit-transition: 0.4s ease; /* Webkit tarayıcılar için geçiş efekti ekle */
+  transition: 0.4s ease; /* Geçiş efekti ekle */
+}
+
+/* Kart içindeki idea sınıfına sahip button elemanları üzerine gelindiğinde uygulanacak stil ayarları */
+.card .info button.idea:hover {
+  background: red; /* Arka plan rengini kırmızı yap */
+  color: white; /* Yazı rengini beyaz yap */
+}
+
+/* Main content için üstten boşluk ekle */
+.main-content {
+  min-height: auto; /* Görünmeyen filmler için minimum yüksekliği ayarla */
+}
+.search-bar {
+  margin: 20px 0; /* Üst ve alt boşluk ekle */
+  text-align: center; /* Ortala */
+}
+
+.search-bar form {
+  display: inline-block; /* Formu satır içi blok yap */
+}
+
+.search-bar input[type="text"] {
+  padding: 0.5rem; /* İçerik etrafında boşluk bırak */
+  border: 1px solid #ccc; /* Kenarlık ekle */
+  border-radius: 3px; /* Kenarları yuvarlat */
+  width: 200px; /* Genişlik ayarla */
+}
+
+.search-bar button {
+  padding: 0.5rem 1rem; /* Butonun boyunu uzat ve genişliğini kısalt */
+  border: none; /* Kenarlık kaldır */
+  border-radius: 3px; /* Kenarları yuvarlat */
+  background: #007bff; /* Arka plan rengini mavi yap */
+  color: white; /* Yazı rengini beyaz yap */
+  cursor: pointer; /* Fare imlecini işaretçi yap */
+  margin-left: 10px; /* Sol tarafa boşluk ekle */
+}
+
+.search-bar button:hover {
+  background: #0056b3; /* Hover durumunda arka plan rengini koyulaştır */
+}
+/* Kategoriyi Temizle butonu stili */
+.clear-category-button {
+  background-color: #0056b3; /* Kırmızı arka plan rengi */
+  color: white; /* Beyaz metin rengi */
+  border: none; /* Kenarlık yok */
+  padding: 10px 20px; /* İç boşluk */
+  text-align: center; /* Metin hizalama */
+  text-decoration: none; /* Metin dekorasyonu yok */
+  display: inline-block; /* Satır içi blok */
+  font-size: 16px; /* Yazı tipi boyutu */
+  margin: 10px 0; /* Dış boşluk */
+  cursor: pointer; /* İmleç tipi */
+  border-radius: 5px; /* Kenar yuvarlama */
+  transition: background-color 0.3s ease; /* Arka plan rengi geçişi */
+}
+
+.clear-category-button:hover {
+  background-color: #d32f2f; /* Hover durumunda daha koyu kırmızı */
+}

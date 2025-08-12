@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Body ve HTML elemanları için stil ayarları */
+body, html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("source/b.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.navbar {
+    width: 100%;
+    height: 60px; /* Yüksekliği artır */
+    background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+    overflow: hidden; /* Taşan içeriği gizle */
+    position: fixed; /* Sabit pozisyon ver */
+    top: 0; /* Üstten sıfırla */
+    left: 0; /* Soldan sıfırla */
+    z-index: 1000; /* Z-index ayarla */
+    display: flex; /* Flexbox kullan */
+    justify-content: space-between; /* Elemanları yatayda dağıt */
+    align-items: center; /* Elemanları dikeyde ortala */
+    padding: 0 20px; /* Sağ ve sol kenarlardan boşluk bırak */
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.navbar .logo img 
+{
+width: 50px; /* Logonun genişliğini ayarlayın */
+height: auto; /* Oranların korunmasını sağlar */
+margin-left: 10px; /* Metin ile logo arasındaki boşluk */
+}
+.navbar .menu {
+    display: flex;
+    gap: 10px; /* Elemanlar arasında boşluk bırak */
+    align-items: center; /* Elemanları dikeyde ortala */
+    margin-left: auto; /* Menüyü sağa yasla */
+}
+
+.navbar .menu a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px; /* İçerik etrafında boşluk bırak */
+    font-size: 17px; /* Yazı boyutunu ayarla */
+    display: inline-block; /* Satır içi blok eleman yap */
+}
+
+.navbar .menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Arka plan rengini yarı saydam beyaz yap */
+    color: white; /* Yazı rengini beyaz yap */
+}
+.navbar .search-bar {
+    flex-grow: 1;
+    text-align: center;
+  }
+  
+  .navbar .search-bar form {
+    display: inline-block;
+  }
+  
+  .navbar .search-bar input[type="text"] {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    width: 300px; /* Genişliği artır */
+  }
+  
+  .navbar .search-bar button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 3px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  
+  .navbar .search-bar button:hover {
+    background: #0056b3;
+  }
+.card .info {
+    flex-grow: 1; /* Kart içindeki info alanının esnemesini sağla */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    font-size: 11px; /* Yazı boyutunu 3px küçült */
+}
+.main-content .h1 {
+    color: white;
+    text-align: center;
+}
+
+.navbar .menu span {
+    color: white; /* Kullanıcı adını beyaz yap */
+    font-size: 17px; /* Yazı boyutunu ayarla */
+    padding: 14px 20px; /* İçerik etrafında boşluk bırak */
+}
+
+.main-content {
+    margin-top: 80px; /* Navbar yüksekliğine göre üstten boşluk bırak */
+    padding: 20px;
+}
+h1 {
+    color: white;
+    text-align: center;
+}
+
+/* Kart elemanları için stil ayarları */
+.wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+.card {
+    width: 300px;
+    height: 400px;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: rgba(0, 0, 0, 0.2); /* Arka plan rengini yarı saydam siyah yap */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+
+
+
+.card img {
+
+    width: 300px;
+    height: 330px;
+    object-fit: cover;
+    width: 100%;
+    height: 340;
+    border-radius: 15px 15px 0 0;
+}
+
+.card .info {
+    height: 60px;
+    font-size: 12px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+}
+
+.card .info h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.card .info p {
+    margin: 5px 0 0;
+    font-size: 14px;
+}

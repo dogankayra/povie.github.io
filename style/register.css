@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Body ve HTML elemanları için stil ayarları */
+body, html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: url("source/b.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+.navbar {
+    width: 100%;
+    height: 60px; /* Yüksekliği artır */
+    background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+    overflow: hidden; /* Taşan içeriği gizle */
+    position: fixed; /* Sabit pozisyon ver */
+    top: 0; /* Üstten sıfırla */
+    left: 0; /* Soldan sıfırla */
+    z-index: 1000; /* Z-index ayarla */
+    display: flex; /* Flexbox kullan */
+    justify-content: space-between; /* Elemanları yatayda dağıt */
+    align-items: center; /* Elemanları dikeyde ortala */
+    padding: 0 20px; /* Sağ ve sol kenarlardan boşluk bırak */
+}
+
+/* Navbar içindeki logo için stil ayarları */
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+  }
+  
+  .navbar .logo img 
+  {
+  width: 50px; /* Logonun genişliğini ayarlayın */
+  height: auto; /* Oranların korunmasını sağlar */
+  margin-left: 10px; /* Metin ile logo arasındaki boşluk */
+  }
+.navbar .menu {
+    display: flex;
+    gap: 10px; /* Elemanlar arasında boşluk bırak */
+    align-items: center; /* Elemanları dikeyde ortala */
+    margin-left: auto; /* Menüyü sağa yasla */
+}
+
+.navbar .menu a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px; /* İçerik etrafında boşluk bırak */
+    font-size: 17px; /* Yazı boyutunu ayarla */
+    display: inline-block; /* Satır içi blok eleman yap */
+}
+
+.navbar .menu a:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Arka plan rengini yarı saydam beyaz yap */
+    color: white; /* Yazı rengini beyaz yap */
+}
+
+.navbar .menu span {
+    color: white; /* Kullanıcı adını beyaz yap */
+    font-size: 17px; /* Yazı boyutunu ayarla */
+    padding: 14px 20px; /* İçerik etrafında boşluk bırak */
+}
+
+.main-content {
+    margin-top: 80px; /* Navbar yüksekliğine göre üstten boşluk bırak */
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: white; /* Başlık rengini beyaz yap */
+    margin-bottom: 20px;
+}
+
+/* Kayıt formu stil ayarları */
+.register-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.8); /* Arka plan rengini yarı saydam siyah yap */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: white; /* Etiket rengini beyaz yap */
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+p {
+    margin-top: 20px;
+    color: white; /* Paragraf rengini beyaz yap */
+}
+
+p a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
