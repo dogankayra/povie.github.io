@@ -236,11 +236,6 @@ Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
 - ✅ Şifre gücü kontrolü
 - ✅ Güvenli şifre sıfırlama
 
-**Önerilen İyileştirmeler:**
-- 🔄 HTTPS zorunluluğu
-- 🔄 İki faktörlü kimlik doğrulama
-- 🔄 Gelişmiş log sistemi
-
 ---
 
 **Povie** - Film tutkunları için modern ve kullanıcı dostu platform 🎬✨ 
@@ -481,11 +476,6 @@ This project is licensed under the [MIT License](LICENSE).
 - ✅ Session security
 - ✅ Password strength check
 - ✅ Secure password reset
-
-**Recommended Improvements:**
-- 🔄 Enforce HTTPS
-- 🔄 Two-factor authentication
-- 🔄 Advanced log system
 
 ---
 
